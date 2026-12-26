@@ -33,6 +33,9 @@ The Lua library `TB` (`media/lua/client/TestBridge/TestBridge.lua`), called with
 | Camera | `TB.cam(dx, dy)`, `TB.zoom(z)`, `TB.time(hour)`, `TB.screen(x, y [, z])` (window pixel of a world point) |
 | UI | `TB.ui([filter])` lists visible elements as `id Type 'text' x,y wxh` (context menu options as `id/opt N 'name'`); `TB.click(id or text)` through the element's own handlers; `TB.text(target, s)`; `TB.close(target)`; `TB.shot(name)` saves the frame with UI to `<Zomboid>/Screenshots/<name>.png` |
 | Menus | `TB.rmenu(x, y [, z])` opens a square's world context menu as a right-click does; `TB.option(text)` picks an option |
+| World | `TB.newworld(name, "region=Muldraugh StartMonth=10 Zombies=6")` main menu -> new save, never over an existing one; `TB.sandbox(spec or filter)` sets or lists sandbox options |
+| Weather, season | `TB.weather("wind=0.6 rain=0.7 cloud=1 fog=0 temp=-5 snow=true snowcover=true")`, `TB.weather("off")`, `TB.weather()`; `TB.season("autumn" [, 0.5])` moves the game date there and repaints the loaded trees, `TB.season()` shows it |
+| Around | `TB.trees([radius])` densest grove; `TB.count(text [, radius])` objects by sprite name |
 | State | `TB.state()` (`mainmenu` / `ingame [paused] [escmenu]`, screen size, mouse); `TB.continue()` loads the latest save |
 
 A shell client and the full workflow (launching, waiting for the save, real input through computer use) are in the
