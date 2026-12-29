@@ -345,6 +345,8 @@ function TB.newworld(name, spec)
     if not panel or mode == GameMode.SANDBOX:toString() or mode == GameMode.CHALLENGES:toString() then
         return "ERROR mode must be Apocalypse, Outbreak, Rising or Extinction"
     end
+    -- the menu's SOLO entry does this; without it the save gets an empty mods.txt and CONTINUE opens it without mods
+    ActiveMods.getById("currentGame"):copyFrom(ActiveMods.getById("default"))
     main.bottomPanel:setVisible(false)
     screen:onItemClick(panel, 0, 0)
     screen:clickPlay()
